@@ -1,11 +1,10 @@
-version: '3.8'
 services:
   mattermost:
-    image: mattermost/mattermost-team-edition:release-11
+    image: mattermost/mattermost-team-edition:11.8
     container_name: mattermost
     restart: unless-stopped
     networks:
-      - nginx-network
+      - nginx_network
     ports:
       - "8065:8065"
     environment:
@@ -13,7 +12,7 @@ services:
       - MM_SQLSETTINGS_DATASOURCE=postgres://mmuser:mm@2025@posgres:5432/mattermost?sslmode=disable&connect_timeout=10
       - MM_SERVICESETTINGS_SITEURL=https://next.hatbuinho.me
     volumes:
-      - mattermost-data:/mattermost/data
+      - ./data:/mattermost/data
       - mattermost-logs:/mattermost/logs
       # - mattermost-config:/mattermost/config
       - mattermost-plugins:/mattermost/plugins
@@ -21,30 +20,28 @@ services:
       - ./config/config.json:/mattermost/config/config.json
       - ./ws:/mattermost/ws
 
-  filebrowser:
-    image: filebrowser/filebrowser:latest
-    container_name: filebrowser
-    user: root
-    volumes:
-      - mattermost-data:/srv     # Thay 'your_volume' bằng tên volume bạn có
-      - ./filebrowser:/data
-    command:
-      - "--database"
-      - "/data/filebrowser.db"
-    ports:
-      - 8089:80
-    restart: unless-stopped
-    networks:
-      - nginx-network
+  # filebrowser:
+  #   image: filebrowser/filebrowser:latest
+  #   container_name: filebrowser
+  #   user: root
+  #   volumes:
+  #     - ./data:/srv     # Thay 'your_volume' bằng tên volume bạn có
+  #     - ./filebrowser:/data
+  #   command:
+  #     - "--database"
+  #     - "/data/filebrowser.db"
+  #   ports:
+  #     - 8089:80
+  #   restart: unless-stopped
+  #   networks:
+  #     - nginx_network
 
 volumes:
-  mattermost-data:
   mattermost-logs:
-  mattermost-config:
   mattermost-plugins:
   mattermost-client-plugins:
-  mattermost-db-data:
+
 networks:
-    nginx-network:
-        name: nginx-network
+    nginx_network:
+        name: nginx_network
         external: true
