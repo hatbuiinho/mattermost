@@ -22,6 +22,7 @@
         "GoroutineHealthThreshold": -1,
         "EnableOAuthServiceProvider": true,
         "EnableDynamicClientRegistration": false,
+        "DCRRedirectURIAllowlist": [],
         "EnableIncomingWebhooks": true,
         "EnableOutgoingWebhooks": true,
         "EnableOutgoingOAuthConnections": false,
@@ -43,6 +44,7 @@
         "EnableMultifactorAuthentication": false,
         "EnforceMultifactorAuthentication": false,
         "EnableUserAccessTokens": true,
+        "MaximumPersonalAccessTokenLifetimeDays": 0,
         "AllowCorsFrom": "",
         "CorsExposedHeaders": "",
         "CorsAllowCredentials": false,
@@ -85,6 +87,7 @@
         "EnableAPIUserDeletion": false,
         "EnableAPIPostDeletion": false,
         "EnableDesktopLandingPage": true,
+        "MinimumDesktopAppVersion": "",
         "ExperimentalEnableHardenedMode": false,
         "ExperimentalStrictCSRFEnforcement": false,
         "EnableEmailInvitations": true,
@@ -103,7 +106,7 @@
         "BurnOnReadDurationSeconds": 600,
         "BurnOnReadMaximumTimeToLiveSeconds": 604800,
         "BurnOnReadSchedulerFrequencySeconds": 600,
-        "EnableAPIChannelDeletion": false,
+        "EnableAPIChannelDeletion": true,
         "EnableLocalMode": true,
         "LocalModeSocketLocation": "/var/tmp/mattermost_local.socket",
         "EnableAWSMetering": false,
@@ -137,10 +140,11 @@
         "EnableCustomBrand": false,
         "CustomBrandText": "",
         "CustomDescriptionText": "",
-        "RestrictDirectMessage": "any",
+        "RestrictDirectMessage": "team",
         "EnableLastActiveTime": true,
         "UserStatusAwayTimeout": 300,
         "MaxChannelsPerTeam": 2000,
+        "EnableChannelCategorySorting": true,
         "MaxNotificationsPerChannel": 1000,
         "EnableConfirmNotificationsToChannel": true,
         "TeammateNameDisplay": "nickname_full_name",
@@ -168,6 +172,7 @@
         "Trace": false,
         "AtRestEncryptKey": "qh4psz551kkfqaa3tdu5rdz5qghjgxrr",
         "QueryTimeout": 30,
+        "AnalyticsQueryTimeout": 300,
         "DisableDatabaseSearch": false,
         "MigrationsStatementTimeoutSeconds": 100000,
         "ReplicaLagSettings": [],
@@ -191,11 +196,6 @@
     "ExperimentalAuditSettings": {
         "FileEnabled": false,
         "FileName": "",
-        "FileMaxSizeMB": 100,
-        "FileMaxAgeDays": 0,
-        "FileMaxBackups": 0,
-        "FileCompress": false,
-        "FileMaxQueueSize": 1000,
         "AdvancedLoggingJSON": {},
         "Certificate": ""
     },
@@ -218,6 +218,7 @@
         "Directory": "./data/",
         "EnablePublicLink": false,
         "ExtractContent": true,
+        "ExtractContentTimeout": 10,
         "ArchiveRecursion": false,
         "PublicLinkSalt": "ireiz8hkz18r3o48tatt57bbyetw5muk",
         "InitialFont": "nunito-bold.ttf",
@@ -234,6 +235,15 @@
         "AmazonS3RequestTimeoutMilliseconds": 30000,
         "AmazonS3UploadPartSizeBytes": 5242880,
         "AmazonS3StorageClass": "",
+        "AzureStorageAccount": "",
+        "AzureAuthMode": "shared_key",
+        "AzureAccessKey": "",
+        "AzureContainer": "",
+        "AzurePathPrefix": "",
+        "AzureCloud": "commercial",
+        "AzureEndpoint": "",
+        "AzureSSL": true,
+        "AzureRequestTimeoutMilliseconds": 30000,
         "DedicatedExportStore": false,
         "ExportDriverName": "local",
         "ExportDirectory": "./data/",
@@ -250,7 +260,17 @@
         "ExportAmazonS3RequestTimeoutMilliseconds": 30000,
         "ExportAmazonS3PresignExpiresSeconds": 21600,
         "ExportAmazonS3UploadPartSizeBytes": 104857600,
-        "ExportAmazonS3StorageClass": ""
+        "ExportAmazonS3StorageClass": "",
+        "ExportAzureStorageAccount": "",
+        "ExportAzureAuthMode": "shared_key",
+        "ExportAzureAccessKey": "",
+        "ExportAzureContainer": "",
+        "ExportAzurePathPrefix": "",
+        "ExportAzureCloud": "commercial",
+        "ExportAzureEndpoint": "",
+        "ExportAzureSSL": true,
+        "ExportAzureRequestTimeoutMilliseconds": 30000,
+        "ExportAzurePresignExpiresSeconds": 21600
     },
     "EmailSettings": {
         "EnableSignUpWithEmail": true,
@@ -295,7 +315,8 @@
     },
     "PrivacySettings": {
         "ShowEmailAddress": true,
-        "ShowFullName": true
+        "ShowFullName": true,
+        "UseAnonymousURLs": false
     },
     "SupportSettings": {
         "TermsOfServiceLink": "https://mattermost.com/pl/terms-of-use/",
@@ -340,7 +361,8 @@
         "UserAPIEndpoint": "",
         "DiscoveryEndpoint": "",
         "ButtonText": "",
-        "ButtonColor": ""
+        "ButtonColor": "",
+        "UsePreferredUsername": false
     },
     "GoogleSettings": {
         "Enable": false,
@@ -352,7 +374,8 @@
         "UserAPIEndpoint": "https://people.googleapis.com/v1/people/me?personFields=names,emailAddresses,nicknames,metadata",
         "DiscoveryEndpoint": "",
         "ButtonText": "",
-        "ButtonColor": ""
+        "ButtonColor": "",
+        "UsePreferredUsername": false
     },
     "Office365Settings": {
         "Enable": false,
@@ -363,7 +386,8 @@
         "TokenEndpoint": "https://login.microsoftonline.com/common/oauth2/v2.0/token",
         "UserAPIEndpoint": "https://graph.microsoft.com/v1.0/me",
         "DiscoveryEndpoint": "",
-        "DirectoryId": ""
+        "DirectoryId": "",
+        "UsePreferredUsername": false
     },
     "OpenIdSettings": {
         "Enable": false,
@@ -375,7 +399,8 @@
         "UserAPIEndpoint": "",
         "DiscoveryEndpoint": "",
         "ButtonText": "",
-        "ButtonColor": "#145DBF"
+        "ButtonColor": "#145DBF",
+        "UsePreferredUsername": false
     },
     "LdapSettings": {
         "Enable": false,
@@ -527,7 +552,7 @@
         "DisableWakeUpReconnectHandler": false,
         "UsersStatusAndProfileFetchingPollIntervalMilliseconds": 3000,
         "YoutubeReferrerPolicy": false,
-        "ExperimentalChannelCategorySorting": false
+        "EnableWatermark": false
     },
     "AnalyticsSettings": {
         "MaxUsersForStatistics": 2500
@@ -539,6 +564,7 @@
         "Password": "changeme",
         "EnableIndexing": false,
         "EnableSearching": false,
+        "EnableCJKAnalyzers": false,
         "EnableAutocomplete": false,
         "Sniff": true,
         "PostIndexReplicas": 1,
@@ -559,7 +585,8 @@
         "ClientCert": "",
         "ClientKey": "",
         "Trace": "",
-        "IgnoredPurgeIndexes": ""
+        "IgnoredPurgeIndexes": "",
+        "EnableSearchPublicChannelsWithoutMembership": true
     },
     "DataRetentionSettings": {
         "EnableMessageDeletion": false,
@@ -575,6 +602,12 @@
         "TimeBetweenBatchesMilliseconds": 100,
         "RetentionIdsBatchSize": 100,
         "PreservePinnedPosts": false
+    },
+    "MobileEphemeralModeSettings": {
+        "Enable": false,
+        "DisconnectionTimeoutSeconds": 60,
+        "OfflinePersistenceTimerHours": 24,
+        "AutoCacheCleanupDays": 7
     },
     "MessageExportSettings": {
         "EnableExport": false,
@@ -699,8 +732,9 @@
     },
     "AccessControlSettings": {
         "EnableAttributeBasedAccessControl": false,
-        "EnableChannelScopeAccessControl": false,
-        "EnableUserManagedAttributes": false
+        "EnableUserManagedAttributes": false,
+        "TrustProxyDeviceIdentityHeader": false,
+        "EnforceDeviceIDConsistency": false
     },
     "ContentFlaggingSettings": {
         "EnableContentFlagging": false,
@@ -743,15 +777,19 @@
     },
     "AutoTranslationSettings": {
         "Enable": false,
+        "RestrictDMAndGM": false,
         "Provider": "",
-        "TimeoutsMs": {
-            "NewPost": 800,
-            "Fetch": 2000,
-            "Notification": 300
-        },
+        "TargetLanguages": [
+            "en"
+        ],
+        "Workers": 6,
+        "TimeoutMs": 5000,
         "LibreTranslate": {
             "URL": "",
             "APIKey": ""
+        },
+        "Agents": {
+            "LLMServiceID": ""
         }
     }
 }
